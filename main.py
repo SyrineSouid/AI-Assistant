@@ -15,9 +15,9 @@ res=client.chat.completions.create(
         },  
         {
         "role": "user",
-        "content": question
+        "content": "what is python"
         }   
     ]
-)
+) 
 print("\n AI Answer:")
 print(res.choices[0].message.content)
