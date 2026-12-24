@@ -10,14 +10,14 @@ messages=[
       
         {
         "role": "system",
-        "content": "You are a Java professor .Answer in simple French and with simple examples."
+        "content": "You are a helpful and friendly assistant."
         }
                 
     ]
 messages.append(
     {
         "role": "user",
-        "content": "My name is Syrine and I am learning java"
+        "content": "My name is Syrine and I am 26 years old."
     })
 
 res=client.chat.completions.create(
@@ -41,7 +41,7 @@ messages.append(
 messages.append(
     {
         "role": "user",
-        "content": "What is Object-Oriented Programming in Java?"
+        "content": "What is my name and my age ?"
     }
 )
 res2=client.chat.completions.create(
