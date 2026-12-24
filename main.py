@@ -17,7 +17,7 @@ messages=[
 messages.append(
     {
         "role": "user",
-        "content": "My name is Amine and I am learning Python"
+        "content": "My name is Syrine and I am learning java"
     })
 
 res=client.chat.completions.create(
