@@ -27,14 +27,16 @@ while True:
         }
                 
     ]
+    try:   
+        res=client.chat.completions.create(
+            model="openrouter/free",
+            messages=messages,
+            stream=True
+        )
+        for chunk in res:
+            content=chunk.choices[0].delta.content
+            if content is not None:
+                print(content,end="",flush=True)
 
-    res=client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages,
-        stream=True
-    )
-    for chunk in res:
-        content=chunk.choices[0].delta.content
-        if content is not None:
-            print(content,end="",flush=True)
-
+    except Exception as e:
+        print("Error:", e)
