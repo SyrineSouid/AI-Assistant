@@ -26,5 +26,61 @@
     {
         "role": "assistant",
         "content": "Tu t'appelles Syrine."
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "assistant",
+        "content": "Bonjour ! Comment puis-je vous aider aujourd'hui ?"
+    },
+    {
+        "role": "user",
+        "content": "my name is syrine"
+    },
+    {
+        "role": "assistant",
+        "content": "Bonjour Syrine ! Comment puis-je vous aider ?"
+    },
+    {
+        "role": "user",
+        "content": "c quoi mon nom"
+    },
+    {
+        "role": "assistant",
+        "content": "Votre nom est **Syrine** ! 😊\n\nVous voulez parler de quelque chose en particulier ? Je suis là pour vous aider avec des questions ou des exemples en Python ou autre chose."
+    },
+    {
+        "role": "user",
+        "content": "c quoi ai brièvement"
+    },
+    {
+        "role": "assistant",
+        "content": "**Brièvement** signifie : de façon brève, pendant peu de temps, ou de manière concise.\n\nQuelques exemples :\n\n- *Je vais te répondre brièvement.* → Je réponds de façon brève.\n- *Il est parti brièvement.* → Il est parti pendant peu de temps.\n\nEn résumé : c'est un mot qui indique que quelque chose se passe ou se fait de manière rapide ou concise. 😊"
+    },
+    {
+        "role": "user",
+        "content": "j'ai 26 ans"
+    },
+    {
+        "role": "assistant",
+        "content": "Vous avez 26 ans ! 😊\n\nC'est une bonne nouvelle. Souhaitez-vous faire quelque chose avec cette information ? Par exemple, calculer votre âge dans quelques années, ou autre chose ?"
+    },
+    {
+        "role": "user",
+        "content": "c quoi llm"
+    },
+    {
+        "role": "assistant",
+        "content": ""
+    },
+    {
+        "role": "user",
+        "content": "c quoi mon nom"
+    },
+    {
+        "role": "assistant",
+        "content": "Je ne connais pas votre nom, car vous ne l'avez pas dit. 😊\n\nSi vous voulez que je vous appelle par votre nom, dites-le-moi simplement, par exemple : *\"Je m'appelle Pierre\"*. Ensuite, je pourrai l'utiliser dans nos conversations.\n\nEn résumé : votre nom n'est pas enregistré ici, il n'est pas dans mes données."
     }
 ]

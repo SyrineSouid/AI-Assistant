@@ -1,88 +1,154 @@
+   
 from dotenv import load_dotenv
 from openai import OpenAI
 import os
-import json # import json module to handle JSON files
+import json
 
 load_dotenv()
-api_key=os.getenv("OPENROUTER_API_KEY")
+
+api_key=os.getenv("OPENROUTER_API_KEY")  
 client=OpenAI(api_key=api_key,base_url="https://openrouter.ai/api/v1")
 
-#history file path
-history_file=os.path.join(
-    os.path.dirname(__file__), 
-    "history.json"
-)
 
-print("Welcome to the AI assistant. You can ask questions and get answers from the AI.")
-print("Type '/exit' to quit the program.")
-# Initialize the system message
+#history file path
+
+#HISTORY_File="/home/medamine/Desktop/assistant-ia/history.json"
+
+
+HISTORY_File=os.path.join(
+    os.path.dirname(__file__),
+    "history.json"
+    )
+
+
+
+#system prompt
 system_message={
-    "role":"system",
-    "content":"You are a helpful and friendly assistant.answer in simple french."
+    "role": "system",
+    "content": """
+    you are a friendly AI programming Assistant.
+    
+    Rules:
+    -Answer in simple French .
+    -Explain tchnical concepts clearly.
+    -Give practical examples.
+    -Use Python exemples when relvant.
+    -Avoid unnecessary complicated explanations.
+    
+    
+    """
+    
 }
 
-# Load the conversation history from the json file
+
 def load_history():
-    if os.path.exists(history_file):
+    
+    if os.path.exists(HISTORY_File):
+        
         try:
-            with open(history_file, "r") as file:
+            with open(HISTORY_File,"r",encoding="utf-8") as file:
                 return json.load(file)
             
         except (json.JSONDecodeError,OSError):
             print("History file could not be read")
             return []
+        
     return []
 
-# Save the conversation history to a json file
+
+
+#save consersation history
+
 def save_history(memory):
-
-        with open(history_file, "w") as file:
-            json.dump(
-                memory,
-                file,
-                ensure_ascii=False, 
-                indent=4
-        )
-
-# Initialize the conversation memory
+    
+    with open(HISTORY_File,"w",encoding="utf-8")as file:
+        json.dump(
+            memory,
+            file,
+            ensure_ascii=False,
+            indent=4
+            )
+    
+    
+    
+#Intialize memory with the loaded history    
 memory=load_history()
+
+WINDOW_TURNS=3
+
+def build_context(memory):
+
+    recent_memory = memory[-(WINDOW_TURNS * 2):]
+
+    return [system_message] + recent_memory
+
+
+
+print("Ai assistant Started!")
+print("Type /exit to stop  the conversation.")
+print("Type /clear to clear the conversation history.")
+
+
 while True:
-    question = input("Ask your programming question: ")
-    if question== "/exit":
+    question=input("\nYou: ")
+    
+    
+    #Exit the conversation
+    if question.strip().lower()=="/exit":
         print("Goodbye!")
         break
+    
+    
+    
+    #clear history
+    if question.lower()=="/clear":
+        memory=[]
+        save_history(memory)
+        print("AI:Conversation history cleared!")
+        continue
+        
+   #Add user message 
     memory.append({
             "role": "user",
             "content": question
-        }
-    )
-    # Send system prompt+conversation history to the model
-    messages=[system_message]+memory
-    try: 
+        })
+    
+    
+    
+    messages = build_context(memory)
+    
+    try:
         res=client.chat.completions.create(
             model="openrouter/free",
             messages=messages,
-            temperature=0.3,
-            max_tokens=800,
+            temperature=0.3, 
+            max_tokens=600,
             stream=True
         )
+        
+        print("AI:",end=" ",flush=True)
         answer=""
         for chunk in res:
-            content=chunk.choices[0].delta.content
+            content= chunk.choices[0].delta.content
             if content is not None:
-                print(content, end="", flush=True)
+                print(content,end="",flush=True)
                 answer+=content
-        """
-        answer=res.choices[0].message.content
-        print("\nAI:",answer)"""
-        # Append the AI's response to the memory
-        memory.append(
-            {"role": "assistant",
-            "content": answer}
-        )
+                
+                
+        
+        
+        #append the answer to the conversation history
+        memory.append({
+            "role": "assistant",
+            "content": answer
+        })
+        
+        #save Conversation
         save_history(memory)
-
+        
     except Exception as e:
-        memory.pop()  # Remove the last user message if an error occurs
-        print("Error:", e)
-
+        # Remove the last user message from memory if there's an error
+        memory.pop()  
+        print("Error:",e)
+    
+    
