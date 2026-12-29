@@ -1,0 +1,30 @@
+[
+    {
+        "role": "user",
+        "content": "Hello, my name is Syrine"
+    },
+    {
+        "role": "user",
+        "content": "my name is syrine"
+    },
+    {
+        "role": "assistant",
+        "content": ""
+    },
+    {
+        "role": "user",
+        "content": "exit"
+    },
+    {
+        "role": "assistant",
+        "content": "Au revoir !"
+    },
+    {
+        "role": "user",
+        "content": "what is my name"
+    },
+    {
+        "role": "assistant",
+        "content": "Tu t'appelles Syrine."
+    }
+]
